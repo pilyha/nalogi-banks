@@ -1,0 +1,15 @@
+node_modules
+dist
+dev-dist
+# personal data must never be committed
+private/
+*.xlsx
+*.json.bak
+expected.json
+*import*.json
+*импорт*.json
+Налоги*.json
+.idea/
+# Cloudflare Worker: local state and local secrets
+.wrangler/
+.dev.vars

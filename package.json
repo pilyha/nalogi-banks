@@ -1,0 +1,43 @@
+{
+  "name": "nalogi-banks",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "deploy": "wrangler deploy",
+    "deploy:worker": "npm run build && npm run deploy",
+    "preview": "vite preview --host",
+    "verify": "tsx tools/verify.ts"
+  },
+  "dependencies": {
+    "exceljs": "4.4.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "18.19.64",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.3",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3",
+    "vite": "5.4.10",
+    "vite-plugin-pwa": "0.20.5",
+    "wrangler": "3.114.17"
+  },
+  "overrides": {
+    "path-scurry": {
+      "lru-cache": "11.0.2"
+    },
+    "serialize-javascript": "6.0.2"
+  },
+  "cloudflare": {
+    "bindings": {
+      "APP_PASSWORD": {
+        "description": "Придумай пароль для входа в приложение: **не короче 12 символов**. Запомни его, он понадобится на каждом устройстве."
+      }
+    }
+  }
+}

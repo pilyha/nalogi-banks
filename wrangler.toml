@@ -1,0 +1,37 @@
+name = "nalogi-banks"
+main = "worker/src/index.ts"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# the app itself, built with `npm run build`; paths without a file go to the code
+[assets]
+directory = "./dist"
+
+# counts wrong passwords
+[[durable_objects.bindings]]
+name = "LOGIN_LIMIT"
+class_name = "LoginLimit"
+
+# bank keys typed into the app, encrypted
+[[durable_objects.bindings]]
+name = "KEYS"
+class_name = "KeyStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LoginLimit"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["KeyStore"]
+
+[vars]
+# other addresses allowed to call the Worker with APP_SECRET: the app on GitHub Pages and the local dev server
+ALLOWED_ORIGINS = "https://pilyha.github.io,http://localhost:5173"
+
+# secrets; only the password is required, the deploy button asks for it (.dev.vars.example):
+#   APP_PASSWORD    the password for signing in to the app, 12 characters or more
+#   APP_SECRET      a long random string; signs the sign-in cookie and encrypts the bank keys.
+#                   Without it the Worker makes its own, and a new password clears the bank keys
+# the bank keys are typed into the app; these are used when they are not:
+#   MONO_TOKEN, EB_APP_ID, EB_PRIVATE_KEY
